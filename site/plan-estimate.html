@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build a plan estimate | Apex Commercial Solutions</title>
+<meta name="description" content="Pick the cleaning services your property needs, choose how often, and get a clear estimate for your plan.">
+<meta name="theme-color" content="#7dbbea">
+<meta property="og:title" content="Build a plan estimate | Apex Commercial Solutions">
+<meta property="og:description" content="Pick the cleaning services your property needs, choose how often, and get a clear estimate for your plan.">
+<meta property="og:image" content="assets/img/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%230b2340' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23ffcb1f' d='M5 7h22v7H5z'/%3E%3Cpath fill='%23fff' d='M14 14h4v12h-4z'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/big-shoulders.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/forms.js" defer></script>
+</head>
+<body class="formpage" id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav solid" id="nav">
+  <a class="mark" href="index.html" aria-label="Apex Commercial Solutions, home"><b>Apex</b><span>Commercial<br>Solutions</span></a>
+  <nav aria-label="Main"><ul id="menu">
+    <li><a href="index.html#services">Services</a></li>
+    <li><a href="index.html#process">How it works</a></li>
+    <li><a href="plan-estimate.html" aria-current="page">Build a plan estimate</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul></nav>
+  <a class="tel" href="tel:+15555550142">(555) 555-0142</a>
+  <a class="btn" href="free-estimate.html">Free estimate</a>
+  <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i></button>
+</header>
+<main id="main">
+<section class="top" style="background:var(--yellow)"><div class="wrap"><div class="c"><p class="kicker" style="color:var(--ink)">Build a plan estimate. Free, no obligation.</p><h1 class="display d1">Build your plan.<br>We'll price it straight.</h1><p class="lede">Pick the services your property needs, choose how often, and tell us where to find you. We'll come back with a clear estimate for your plan.</p></div><div class="m"><img src="assets/img/badger-600.webp" srcset="assets/img/badger-600.webp 600w, assets/img/badger-1100.webp 1100w" sizes="440px" width="600" height="1111" alt=""></div></div></section>
+<div class="wrap cols" id="builder">
+<div>
+<div class="done" id="done" tabindex="-1" hidden><h2 class="display d2" data-h="Estimate request received.">Estimate request received.</h2><p class="lede">Your plan is in. We'll reach out<span data-fill="responseTime" data-pre=" within "></span> with your estimate and to set up a walkthrough. Need us sooner? Call <a href="tel:+15555550142">(555) 555-0142</a>.</p><div class="btns"><a class="btn" id="mailto" hidden>Open the email again</a><button class="btn line" type="button" id="again">Build another plan</button></div></div>
+<form id="plan" novalidate>
+<div class="steps" aria-label="Steps"><button type="button" data-go="1" aria-current="step"><b>1</b>Services</button><button type="button" data-go="2"><b>2</b>Property details</button><button type="button" data-go="3"><b>3</b>Contact</button></div>
+<section data-step="1"><h2 class="leg" tabindex="-1">Janitorial cleaning services</h2><p>Select each service you want, then choose how often you need it.</p><div class="mini"><button class="txt" type="button" id="all">Select all</button><button class="txt" type="button" id="none">Clear</button></div><p class="err" id="pick-e" role="alert"></p><ul class="pick" id="pick"></ul><div class="go"><button class="btn" type="button" data-go="2">Next: Property details</button></div></section>
+<section data-step="2" hidden><h2 class="leg" tabindex="-1">Property details</h2><p style="margin-bottom:24px">Tell us about the space so we can size up the job.</p><div class="grid"><div class="f"><label for="biz">Type of business</label><select id="biz" name="biz"><option>Office</option><option>Retail store</option><option>Restaurant</option><option>Medical / dental</option><option>School / daycare</option><option>Church</option><option>Gym / fitness</option><option>Other</option></select><p class="err" id="biz-e"></p></div><div class="f"><label for="sqft">Approx. square footage</label><input id="sqft" name="sqft" type="text" aria-describedby="sqft-e" inputmode="numeric" placeholder="e.g. 12,000"><p class="err" id="sqft-e"></p></div>
+<div class="f"><span class="lab">Restrooms</span><div class="count" data-count="Restrooms"></div></div><div class="f"><span class="lab">Kitchens / break rooms</span><div class="count" data-count="Kitchens / break rooms"></div></div></div>
+<h3 class="h3" style="margin-top:40px">Other areas at this location</h3><p>Tap to add common areas, or add your own.</p><div class="chips" id="chips"></div><div id="areas"></div><button class="txt" type="button" id="addarea">+ Add another area</button><div class="go"><button class="btn line" type="button" data-go="1">Back</button><button class="btn" type="button" data-go="3">Next: Contact</button></div></section>
+<section data-step="3" hidden><h2 class="leg" tabindex="-1">Contact</h2><div class="grid"><div class="f"><label for="name">Full name</label><input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-e" ><p class="err" id="name-e"></p></div><div class="f"><label for="company">Company</label><input id="company" name="company" type="text" autocomplete="organization" aria-describedby="company-e" ><p class="err" id="company-e"></p></div><div class="f"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-e" ><p class="err" id="email-e"></p></div><div class="f"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" required aria-describedby="phone-e" ><p class="err" id="phone-e"></p></div><div class="f full"><label for="address">Property address</label><input id="address" name="address" type="text" autocomplete="street-address" aria-describedby="address-h address-e" ><p class="hint" id="address-h">We serve commercial properties within 40 miles of Oswego, IL. Outside that area? We can still take your location into consideration.</p><p class="err" id="address-e"></p></div><div class="f full"><label for="notes">Anything we should know?</label><textarea id="notes" name="notes" rows="4" placeholder="Problem areas, floor types, preferred cleaning hours, access details."></textarea><p class="err" id="notes-e"></p></div></div><p class="err" id="form-e" role="alert" style="margin-top:20px"></p><div class="go"><button class="btn line" type="button" data-go="2">Back</button><button class="btn" type="submit">Request my estimate</button></div></section>
+</form></div>
+<aside class="side" id="sum"><div class="sum on-dark"><h2 class="display">Your plan</h2><p class="n" id="s-n" aria-live="polite"></p><div class="rows" id="s-svc"></div><h3 class="h3">Property</h3><div class="rows" id="s-prop"></div><button class="btn" type="button" id="s-go">Request my estimate</button><small>Free and no obligation. We never share your information.</small></div></aside>
+</div></main>
+<footer class="foot on-dark">
+  <p class="vow">We don't take shortcuts.<br>We do it the Badger way.</p>
+  <div class="row"><a class="mark" href="index.html" aria-label="Apex Commercial Solutions, home"><b>Apex</b><span>Commercial<br>Solutions</span></a><a href="tel:+15555550142">(555) 555-0142</a><a href="mailto:estimates@apexcommercialsolutions.com">estimates@apexcommercialsolutions.com</a><span>© 2026 Apex Commercial Solutions</span></div>
+</footer>
+</body>
+</html>
