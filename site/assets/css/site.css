@@ -83,6 +83,10 @@ p{text-wrap:pretty}
 .motto .w{font-size:min(8.6vw,14.6svh,150px);line-height:.8}
 .motto .s{font:700 clamp(16px,min(1.35vw,2.5svh),24px)/1.1 var(--text);text-transform:none;letter-spacing:0;margin:.35em 0 .7em .15em}
 .hero-foot{max-width:520px}
+@media(min-width:1700px) and (min-aspect-ratio:1/1){ /* big screens: line the hero text up with the logo */
+  .hero-copy{max-width:none}
+  .motto .s{font-size:clamp(24px,min(1.35vw,2.52svh),32px);line-height:1.125;margin:.31em 0 .81em .12em}
+}
 .hero-foot p{font-weight:500;margin-bottom:18px}
 .hero-tag{position:absolute;right:var(--gut);bottom:clamp(20px,4svh,44px);text-align:right;font-weight:700;line-height:1.3;background:var(--white);padding:10px 16px}
 @media(max-width:760px),(max-aspect-ratio:1/1){
