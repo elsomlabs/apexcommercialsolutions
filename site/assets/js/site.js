@@ -60,17 +60,18 @@
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
   if (calm) return;
 
-  // Hero clip sits over the still once it can play
+  // Hero clip sits over the still once it can play, starting on the same frame as the still
   const vid = $('video', hero);
   if (vid && !(navigator.connection && navigator.connection.saveData)) {
+    vid.addEventListener('loadedmetadata', () => { vid.currentTime = 2.5; }, { once: true });
     vid.src = vid.dataset.src;
     vid.addEventListener('playing', () => vid.classList.add('on'), { once: true });
     new IntersectionObserver(([e]) => { if (e.isIntersecting) vid.play().catch(() => {}); else vid.pause(); }).observe(hero);
   }
 
-  // Hero grime: dust on the glass, wiped by the blade, then by the visitor
+  // Hero grime: the glass starts part-cleaned and the visitor wipes the rest
   const cv = $('canvas', hero), g = cv.getContext('2d'), blade = $('.blade', hero);
-  let W, H, B, spent = false;
+  let W, H, B, moved = false, spent = false, prev = null;
   const rnd = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(7);
   const dirt = () => {
     W = cv.clientWidth; H = cv.clientHeight; B = H * .37;
@@ -95,39 +96,23 @@
     g.globalCompositeOperation = 'destination-out'; g.lineCap = cap; g.lineWidth = size; g.strokeStyle = '#000';
     g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
   };
-  const place = (x, y, size, rot = 0) => { blade.style.height = size + 'px'; blade.style.transform = `translate(${x - 8}px,${y - size / 2}px) rotate(${rot}deg)`; };
-  const small = matchMedia('(max-width:760px),(max-aspect-ratio:1/1)').matches, touch = matchMedia('(hover:none)').matches;
-  dirt();
-  const E = t => t < .5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2;
-  const passes = () => { const full = small || touch, o = B * .55;
-    return [[W + o, .16, -o, .16], [-o, .5, W + o, .5], [W + o, .84, full ? -o : W * .62, .84]]; };
-  const intro = (ps, then) => {
-    const dur = 950; let i = 0, t0 = 0, px;
-    blade.style.opacity = 1;
-    const tick = now => {
-      if (!t0) { t0 = now; px = ps[i][0]; }
-      const p = ps[i], k = E(clamp((now - t0) / dur)), x = p[0] + (p[2] - p[0]) * k, y = p[1] * H;
-      wipe(px + Math.sign(px - x) * 2, y, x, y, B, 'butt'); place(x, y, B); px = x;
-      if (now - t0 >= dur) { i++; t0 = 0; if (i >= ps.length) return then(); }
-      requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
+  const place = (x, y, size) => { blade.style.height = size + 'px'; blade.style.transform = `translate(${x - 8}px,${y - size / 2}px)`; };
+  // Phones and touch screens start clean, since there is no cursor to wipe with
+  const noWipe = matchMedia('(max-width:760px),(max-aspect-ratio:1/1),(hover:none)');
+  const clean = () => { spent = true; blade.style.opacity = 0; g.clearRect(0, 0, W, H); };
+  const start = () => {
+    dirt(); spent = false;
+    if (noWipe.matches) return clean();
+    g.clearRect(0, 0, W, H * .685); g.clearRect(W * .62, 0, W, H); // what is left: the lower left of the window
   };
-  const finish = () => {
-    if (small || touch) { blade.style.opacity = 0; g.clearRect(0, 0, W, H); spent = true; return; }
-    ready = true;
-    // Nobody took over? The badger finishes the job.
-    setTimeout(() => { if (moved || spent) return; ready = false; intro([[W * .62, .84, -B, .84]], () => { spent = true; blade.style.opacity = 0; g.clearRect(0, 0, W, H); }); }, 2200);
-  };
-  let ready = false, moved = false, prev = null;
+  start();
   hero.addEventListener('pointermove', e => {
-    if (!ready || spent || e.pointerType === 'touch') return;
+    if (spent || e.pointerType === 'touch') return;
     const r = hero.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, s = B * .5;
     if (prev) wipe(prev[0], prev[1], x, y, s);
     prev = [x, y]; moved = true; blade.style.opacity = 1; place(x, y, s);
   });
-  hero.addEventListener('pointerleave', () => { prev = null; blade.style.opacity = ready ? 0 : 1; });
+  hero.addEventListener('pointerleave', () => { prev = null; blade.style.opacity = 0; });
   let rw = innerWidth;
-  addEventListener('resize', () => { if (Math.abs(innerWidth - rw) > 2) { rw = innerWidth; spent = true; g.clearRect(0, 0, cv.width, cv.height); blade.style.opacity = 0; } });
-  setTimeout(() => intro(passes(), finish), 700);
+  addEventListener('resize', () => { if (Math.abs(innerWidth - rw) > 2) { rw = innerWidth; if (moved) clean(); else start(); } });
 })();
