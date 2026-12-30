@@ -1,7 +1,7 @@
 /* Apex Commercial Solutions
    Colour comes off the mascot: polo blue, squeegee yellow, navy ink, white mantle.
    Display: Big Shoulders (drawn for Chicago). Text: Hanken Grotesk.
-   Signature: the squeegee wipe (hero glass, process panels, before/after floor). */
+   Signature: the squeegee wipe (hero glass). */
 @font-face{font-family:"Big Shoulders";src:url(../fonts/big-shoulders.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Hanken Grotesk";src:url(../fonts/hanken-grotesk.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{
@@ -129,39 +129,30 @@ p{text-wrap:pretty}
 }
 
 /* Process: scroll drives the squeegee */
-.proc{position:relative}
-.stage .step{position:relative;display:grid;grid-template-columns:7fr 5fr;min-height:100svh;overflow:hidden}
+.stage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto minmax(clamp(250px,19vw,480px),1fr);min-height:min(calc(100svh - var(--nav)),1300px)}
+.step{display:grid;grid-row:span 3;grid-template-rows:subgrid;overflow:hidden;--pad:clamp(18px,2.5vw,64px)}
 .step.p1{background:var(--polo)}.step.p2{background:var(--yellow)}.step.p3{background:var(--ink);color:var(--white)}
-.step .t{padding:calc(var(--nav) + 2svh) var(--gut) clamp(28px,6svh,72px);display:flex;flex-direction:column;justify-content:space-between;gap:32px}
-.step .big{font-size:min(14.5vw,31svh)}
-.step .n{max-width:560px}
-.step .n p{margin-top:12px}
+.step .t{display:contents}
+.step .big{font-size:min(10vw,16svh);padding:clamp(26px,4.5svh,60px) var(--pad) 0}
+.step .n{max-width:calc(520px + 2*var(--pad));padding:clamp(14px,2.2svh,30px) var(--pad) clamp(20px,3svh,38px)}
+.step .n p{margin-top:10px}
 .step .pic{position:relative;overflow:hidden}
 .step .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.step.p1 img{object-position:52% 50%}.step.p3 img{object-position:50% 45%}
-.step.p2 .pic img{object-fit:contain;object-position:50% 0;top:9svh;height:125%}
-.proc.pin{height:360svh}
-.proc.pin .stage{position:sticky;top:0;height:100svh;overflow:hidden}
-.proc.pin .step{position:absolute;inset:0}
-.proc.pin .step.p2,.proc.pin .step.p3{clip-path:inset(0 0 0 calc(100% - var(--p,0)*100%))}
-.edge{display:none}
-.proc.pin .edge{display:block;position:absolute;top:-2%;height:104%;width:22px;background:var(--white);border-left:7px solid #14181d;left:calc(100% - var(--p,0)*100%);transform:translateX(-100%);z-index:3}
+.step.p1 img{object-position:52% 60%}.step.p3 img{object-position:50% 38%}
+.step.p2 .pic img{object-fit:contain;object-position:50% 0;height:185%}
 @media(max-width:760px){
-  .stage .step{grid-template-columns:1fr;grid-template-rows:auto 1fr}
-  .step .t{padding-top:calc(var(--nav) + 12px);padding-bottom:20px;gap:16px}.step .big{font-size:min(25vw,17svh)}
-  .step .pic{min-height:34svh}.step.p2 .pic img{top:0;height:190%}
+  .stage{grid-template-columns:1fr;grid-template-rows:none;min-height:0}
+  .step{grid-row:auto;grid-template-rows:auto auto auto;--pad:var(--gut)}
+  .step .big{font-size:min(25vw,150px);padding-top:36px}.step .pic{aspect-ratio:4/3}
 }
 
 /* Before / after */
 .vs-head{margin-bottom:clamp(32px,4vw,64px)}
-.ba{position:relative;aspect-ratio:16/8;overflow:hidden;--x:50%;touch-action:pan-y;user-select:none}
+.ba{position:relative;aspect-ratio:16/8;overflow:hidden;user-select:none;-webkit-user-select:none}
 .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
-.ba .dirty{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
-.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
-.ba .handle{position:absolute;top:0;bottom:0;left:var(--x);width:18px;margin-left:-9px;background:var(--yellow);border-left:6px solid var(--ink);pointer-events:none}
-.ba .handle::after{content:"↔";position:absolute;top:50%;left:50%;width:60px;height:60px;margin:-30px 0 0 -33px;background:var(--ink);color:var(--yellow);display:grid;place-items:center;font:700 28px/1 system-ui,sans-serif}
-.ba input:focus-visible~.handle{outline:4px solid var(--steel);outline-offset:3px}
-.ba figcaption{position:absolute;top:18px;font-weight:700;padding:8px 14px;pointer-events:none}
+.ba .dirty{clip-path:inset(0 50% 0 0)}
+.ba::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:clamp(2px,.16vw,4px);transform:translateX(-50%);background:var(--yellow)}
+.ba figcaption{position:absolute;top:18px;font-weight:700;padding:8px 14px}
 .ba .l{left:18px;background:var(--white)}.ba .r{right:18px;background:var(--yellow)}
 .cmp{width:100%;border-collapse:collapse;margin-top:clamp(28px,3.5vw,56px);text-align:left}
 .cmp th,.cmp td{padding:20px 24px 20px 0;vertical-align:top;border-bottom:2px solid var(--sky);width:37%}

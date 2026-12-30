@@ -1,7 +1,6 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
   // Details from config.js; blanks stay hidden
   const cfg = window.APEX || {};
@@ -25,27 +24,6 @@
       if (d) { e.preventDefault(); const n = tabs[(i + d + tabs.length) % tabs.length]; pick(n); n.focus(); }
     });
   });
-
-  // Before / after
-  $$('.ba').forEach(b => { const r = $('input', b); const f = () => b.style.setProperty('--x', r.value + '%'); r.addEventListener('input', f); f(); });
-
-  // Process: scroll pulls the squeegee across
-  const proc = $('.proc');
-  if (proc && !calm) {
-    proc.classList.add('pin');
-    const p2 = $('.p2', proc), p3 = $('.p3', proc), edge = $('.edge', proc);
-    const ease = t => t * t * (3 - 2 * t);
-    const run = () => {
-      const r = proc.getBoundingClientRect(), t = clamp(-r.top / (r.height - innerHeight));
-      const a = ease(clamp((t - .2) / .26)), b = ease(clamp((t - .62) / .26));
-      p2.style.setProperty('--p', a); p3.style.setProperty('--p', b);
-      const live = b > 0 ? b : a;
-      edge.style.setProperty('--p', live);
-      edge.style.visibility = live > 0 && live < 1 ? 'visible' : 'hidden';
-    };
-    let q = false; const ask = () => { if (!q) { q = true; requestAnimationFrame(() => { q = false; run(); }); } };
-    addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); run();
-  }
 
   if (!home) return;
   const hero = $('.hero');
