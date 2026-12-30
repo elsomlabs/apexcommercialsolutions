@@ -49,13 +49,15 @@
 
   // Plan builder
   const F = ['Daily', '3x a week', 'Weekly', 'Bi-weekly', 'Monthly', 'Quarterly', 'One-time'];
+  const SEMI = ['floor', 'carpet', 'strip']; // these also offer Semi-annual
+  const freqs = id => SEMI.includes(id) ? [...F.slice(0, -1), 'Semi-annual', 'One-time'] : F;
   const L = [['rest', 'Restroom cleaning & restocking', 'Daily'], ['trash', 'Trash & recycling removal', 'Daily'], ['dust', 'Dusting & surface wiping', 'Weekly'], ['vac', 'Vacuuming & mopping', '3x a week'], ['break', 'Break room & kitchen', 'Daily'], ['lobby', 'Lobby & common areas', 'Daily'], ['glass', 'Glass & entry doors', 'Weekly'], ['disinfect', 'Disinfecting high-touch points', 'Daily'], ['floor', 'Floor cleaning', 'Weekly'], ['carpet', 'Carpet cleaning', 'Monthly'], ['strip', 'Stripping, waxing & buffing', 'Quarterly']];
   const add = (new URLSearchParams(location.search).get('add') || '').split(',').filter(x => L.some(l => l[0] === x));
   const st = { on: new Set(add.length ? add : ['rest', 'trash', 'vac', 'floor']), fq: Object.fromEntries(L.map(l => [l[0], l[2]])), n: { 'Restrooms': 2, 'Kitchens / break rooms': 1 }, areas: [] };
   const list = $('#pick'), boxes = {};
   L.forEach(([id, label]) => {
     const c = boxes[id] = el('input', { type: 'checkbox', checked: st.on.has(id) });
-    const s = el('select', {}, ...F.map(f => el('option', { textContent: f }))); s.value = st.fq[id]; s.setAttribute('aria-label', 'How often: ' + label);
+    const s = el('select', {}, ...freqs(id).map(f => el('option', { textContent: f }))); s.value = st.fq[id]; s.setAttribute('aria-label', 'How often: ' + label);
     c.addEventListener('change', () => { c.checked ? st.on.add(id) : st.on.delete(id); draw(); });
     s.addEventListener('change', () => { st.fq[id] = s.value; draw(); });
     list.append(el('li', {}, el('label', {}, c, label), s));
